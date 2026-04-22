@@ -1,0 +1,237 @@
+{
+    "key": "group_project_details",
+    "title": "Project Details",
+    "fields": [
+        {
+            "key": "field_project_list_subtitle",
+            "label": "Project Subtitle",
+            "name": "project_list_subtitle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Second line shown below the post title in the project list. Example: Still Growing exhibition during NYCxDesign.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_short_client_name",
+            "label": "Short Client Name",
+            "name": "project_short_client_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Short client or venue name used in the project overview title. Example: Amélie du Chalard.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_year",
+            "label": "Overview Year",
+            "name": "project_year",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Year text used in the hover overview title. Examples: 2025 or 2021, 2022, 2023.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_date_label",
+            "label": "Project Date Label",
+            "name": "project_date_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Flexible date text shown in project lists or details. Examples: May 2025, October 2022, 2021, 2022, 2023.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_location",
+            "label": "Project Location",
+            "name": "project_location",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Location text shown on the single project page. Example: 85 Mercer St, Soho.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_detail_date",
+            "label": "Project Detail Date",
+            "name": "project_detail_date",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Date or duration shown on the single project page. Example: May 16 - June 9.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_project_featuring",
+            "label": "Project Featuring",
+            "name": "project_featuring",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "People, studios, handles, or collaborators listed in the Featuring section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Featured Name",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_project_featuring_label",
+                    "label": "Name / Handle",
+                    "name": "project_featuring_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Example: @amelieduchalard or Wendy Andreu.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_project_featuring"
+                },
+                {
+                    "key": "field_project_featuring_url",
+                    "label": "URL",
+                    "name": "project_featuring_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "Optional link for the name or handle.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "parent_repeater": "field_project_featuring"
+                }
+            ]
+        },
+        {
+            "key": "field_project_gallery",
+            "label": "Project Gallery",
+            "name": "project_gallery",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "Upload the images used for this project gallery.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min": "",
+            "max": "",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp",
+            "insert": "append",
+            "preview_size": "medium"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Project metadata used by project listing templates.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1776686400
+}

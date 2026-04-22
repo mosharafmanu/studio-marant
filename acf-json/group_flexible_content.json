@@ -1,0 +1,556 @@
+{
+  "key": "group_flexible_content",
+  "title": "Page Builder",
+  "fields": [
+    {
+      "key": "field_cms",
+      "label": "Content Sections",
+      "name": "cms",
+      "aria-label": "",
+      "type": "flexible_content",
+      "instructions": "Build your page by adding and arranging content sections below. Each section is a modular layout component that you can customize independently. Drag sections to reorder them, and use the collapse/expand controls to manage your workspace efficiently. <strong>Note:</strong> When using the Page Builder, the standard WordPress content editor is hidden and the 'Show Page Title' setting in the sidebar is ignored.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layouts": {
+        "layout_topic_hub": {
+          "key": "layout_topic_hub",
+          "name": "topic_hub",
+          "label": "Topic Hub",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_topic_hub_message",
+              "label": "Topic Hub",
+              "name": "",
+              "aria-label": "",
+              "type": "message",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "message": "Dynamic topic hub section rendered by the theme.",
+              "new_lines": "wpautop",
+              "esc_html": 0
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_book_consultation": {
+          "key": "layout_book_consultation",
+          "name": "book_consultation",
+          "label": "Book Consultation",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_book_consultation_heading",
+              "label": "Heading",
+              "name": "heading",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Main section heading.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "BOOK YOUR 1-ON-1 CONSULTATION TODAY",
+              "maxlength": "",
+              "placeholder": "BOOK YOUR 1-ON-1 CONSULTATION TODAY",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_book_consultation_intro",
+              "label": "Intro Text",
+              "name": "intro_text",
+              "aria-label": "",
+              "type": "textarea",
+              "instructions": "Short introductory copy above the numbered list.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "rows": 3,
+              "placeholder": "Want to talk through a project, collaboration, or upcoming brief? Book a conversation with the Studio Marant team.",
+              "new_lines": "wpautop"
+            },
+            {
+              "key": "field_book_consultation_items",
+              "label": "Consultation Benefits",
+              "name": "consultation_items",
+              "aria-label": "",
+              "type": "repeater",
+              "instructions": "Add the numbered consultation benefit items.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "layout": "block",
+              "pagination": 0,
+              "min": 0,
+              "max": 0,
+              "collapsed": "field_book_consultation_item_text",
+              "button_label": "Add Benefit",
+              "rows_per_page": 20,
+              "sub_fields": [
+                {
+                  "key": "field_book_consultation_item_text",
+                  "label": "Item Text",
+                  "name": "item_text",
+                  "aria-label": "",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 1,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                  },
+                  "default_value": "",
+                  "maxlength": "",
+                  "rows": 2,
+                  "placeholder": "Get personalized help with your urinary symptoms from an expert.",
+                  "new_lines": "wpautop",
+                  "parent_repeater": "field_book_consultation_items"
+                }
+              ]
+            },
+            {
+              "key": "field_book_consultation_button",
+              "label": "Button",
+              "name": "button",
+              "aria-label": "",
+              "type": "link",
+              "instructions": "Main consultation CTA button.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+              },
+              "return_format": "array"
+            },
+            {
+              "key": "field_book_consultation_image",
+              "label": "Image",
+              "name": "image",
+              "aria-label": "",
+              "type": "image",
+              "instructions": "Main consultation section image.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+              },
+              "return_format": "array",
+              "library": "all",
+              "min_width": "",
+              "min_height": "",
+              "min_size": "",
+              "max_width": "",
+              "max_height": "",
+              "max_size": "",
+              "mime_types": "jpg,jpeg,png,webp,svg",
+              "preview_size": "medium"
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_featured_team": {
+          "key": "layout_featured_team",
+          "name": "featured_team",
+          "label": "Featured Team",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_featured_team_heading",
+              "label": "Heading",
+              "name": "heading",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Main section heading.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "Built for thoughtful work. Shaped by Studio Marant.",
+              "maxlength": "",
+              "placeholder": "Built for thoughtful work. Shaped by Studio Marant.",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_featured_team_intro",
+              "label": "Intro Content",
+              "name": "intro_content",
+              "aria-label": "",
+              "type": "textarea",
+              "instructions": "Short introductory copy above the team cards.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "rows": 5,
+              "placeholder": "Our work is shaped through a collaborative review process so each detail supports the project vision.",
+              "new_lines": "wpautop"
+            },
+            {
+              "key": "field_featured_team_data_source",
+              "label": "Data Source",
+              "name": "data_source",
+              "aria-label": "",
+              "type": "button_group",
+              "instructions": "Choose whether this section should use manually entered cards or selected users from the author list.",
+              "required": 1,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "choices": {
+                "manual": "Manual Input",
+                "dynamic": "Dynamic Authors"
+              },
+              "default_value": "manual",
+              "return_format": "value",
+              "allow_null": 0,
+              "layout": "horizontal"
+            },
+            {
+              "key": "field_featured_team_users",
+              "label": "Team Members",
+              "name": "team_users",
+              "aria-label": "",
+              "type": "user",
+              "instructions": "Select the authors to show when using the dynamic source. Name and role will come from the user profile.",
+              "required": 0,
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_featured_team_data_source",
+                    "operator": "==",
+                    "value": "dynamic"
+                  }
+                ]
+              ],
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "role": [
+                "author"
+              ],
+              "return_format": "object",
+              "multiple": 1,
+              "allow_null": 0,
+              "bidirectional_target": []
+            },
+            {
+              "key": "field_featured_team_items",
+              "label": "Team Cards",
+              "name": "team_items",
+              "aria-label": "",
+              "type": "repeater",
+              "instructions": "Add the team profiles shown in this section.",
+              "required": 0,
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_featured_team_data_source",
+                    "operator": "==",
+                    "value": "manual"
+                  }
+                ]
+              ],
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "layout": "block",
+              "pagination": 0,
+              "min": 0,
+              "max": 0,
+              "collapsed": "field_featured_team_item_name",
+              "button_label": "Add Team Member",
+              "rows_per_page": 20,
+              "sub_fields": [
+                {
+                  "key": "field_featured_team_item_image",
+                  "label": "Image",
+                  "name": "image",
+                  "aria-label": "",
+                  "type": "image",
+                  "instructions": "",
+                  "required": 0,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "40",
+                    "class": "",
+                    "id": ""
+                  },
+                  "return_format": "array",
+                  "library": "all",
+                  "min_width": "",
+                  "min_height": "",
+                  "min_size": "",
+                  "max_width": "",
+                  "max_height": "",
+                  "max_size": "",
+                  "mime_types": "jpg,jpeg,png,webp,svg",
+                  "preview_size": "medium",
+                  "parent_repeater": "field_featured_team_items"
+                },
+                {
+                  "key": "field_featured_team_item_name",
+                  "label": "Name",
+                  "name": "name",
+                  "aria-label": "",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 1,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "60",
+                    "class": "",
+                    "id": ""
+                  },
+                  "default_value": "",
+                  "maxlength": "",
+                  "placeholder": "Dr. Alberto Parra",
+                  "prepend": "",
+                  "append": "",
+                  "parent_repeater": "field_featured_team_items"
+                },
+                {
+                  "key": "field_featured_team_item_role",
+                  "label": "Role / Credentials",
+                  "name": "role",
+                  "aria-label": "",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                  },
+                  "default_value": "",
+                  "maxlength": "",
+                  "rows": 3,
+                  "placeholder": "Studio Lead",
+                  "new_lines": "wpautop",
+                  "parent_repeater": "field_featured_team_items"
+                }
+              ]
+            }
+          ],
+          "min": "",
+          "max": ""
+        },
+        "layout_studio_process": {
+          "key": "layout_studio_process",
+          "name": "studio_process",
+          "label": "Studio Process",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_studio_process_heading",
+              "label": "Heading",
+              "name": "heading",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Main section heading.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "How Our Studio Process Works",
+              "maxlength": "",
+              "placeholder": "How Our Studio Process Works",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_studio_process_items",
+              "label": "Process Items",
+              "name": "process_items",
+              "aria-label": "",
+              "type": "repeater",
+              "instructions": "Add the process steps shown in this section.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "layout": "block",
+              "pagination": 0,
+              "min": 0,
+              "max": 0,
+              "collapsed": "field_studio_process_item_title",
+              "button_label": "Add Process Item",
+              "rows_per_page": 20,
+              "sub_fields": [
+                {
+                  "key": "field_studio_process_item_icon",
+                  "label": "Icon",
+                  "name": "icon",
+                  "aria-label": "",
+                  "type": "image",
+                  "instructions": "",
+                  "required": 0,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "35",
+                    "class": "",
+                    "id": ""
+                  },
+                  "return_format": "array",
+                  "library": "all",
+                  "min_width": "",
+                  "min_height": "",
+                  "min_size": "",
+                  "max_width": "",
+                  "max_height": "",
+                  "max_size": "",
+                  "mime_types": "jpg,jpeg,png,webp,svg",
+                  "preview_size": "medium",
+                  "parent_repeater": "field_studio_process_items"
+                },
+                {
+                  "key": "field_studio_process_item_title",
+                  "label": "Title",
+                  "name": "title",
+                  "aria-label": "",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 1,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "65",
+                    "class": "",
+                    "id": ""
+                  },
+                  "default_value": "",
+                  "maxlength": "",
+                  "placeholder": "Research Review",
+                  "prepend": "",
+                  "append": "",
+                  "parent_repeater": "field_studio_process_items"
+                },
+                {
+                  "key": "field_studio_process_item_text",
+                  "label": "Description",
+                  "name": "description",
+                  "aria-label": "",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "conditional_logic": 0,
+                  "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                  },
+                  "default_value": "",
+                  "maxlength": "",
+                  "rows": 3,
+                  "placeholder": "The studio reviews the project brief",
+                  "new_lines": "wpautop",
+                  "parent_repeater": "field_studio_process_items"
+                }
+              ]
+            },
+            {
+              "key": "field_studio_process_button",
+              "label": "Button",
+              "name": "button",
+              "aria-label": "",
+              "type": "link",
+              "instructions": "Section CTA button.",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "return_format": "array"
+            }
+          ],
+          "min": "",
+          "max": ""
+        }
+      },
+      "min": "",
+      "max": "",
+      "button_label": "Add Section"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "Flexible content page builder for creating custom page layouts. Build pages using modular, reusable content sections that can be arranged in any order to create unique page designs.",
+  "show_in_rest": 0,
+  "display_title": "",
+  "modified": 1775620989
+}

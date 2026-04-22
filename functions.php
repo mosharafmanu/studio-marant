@@ -7,9 +7,9 @@
  * @package Studio_Marant
  */
 
-if ( ! defined( '_S_VERSION' ) ) {
+if ( ! defined( 'STUDIO_MARANT_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.0' );
+	define( 'STUDIO_MARANT_VERSION', '1.0.0' );
 }
 
 /**
@@ -49,7 +49,8 @@ function studio_marant_setup() {
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
-			'menu-1' => esc_html__( 'Primary', 'studio-marant' ),
+			'mainMenu' => esc_html__( 'Main Menu', 'studio-marant' ),
+			'headerUtilityMenu' => esc_html__( 'Header Utility Menu', 'studio-marant' ),
 		)
 	);
 
@@ -138,41 +139,173 @@ add_action( 'widgets_init', 'studio_marant_widgets_init' );
  * Enqueue scripts and styles.
  */
 function studio_marant_scripts() {
-	wp_enqueue_style( 'studio-marant-style', get_stylesheet_uri(), array(), _S_VERSION );
+	$theme_dir = get_template_directory();
+	$theme_uri = get_template_directory_uri();
+
+	wp_enqueue_style( 'studio-marant-style', get_stylesheet_uri(), array(), STUDIO_MARANT_VERSION );
 	wp_style_add_data( 'studio-marant-style', 'rtl', 'replace' );
 
-	wp_enqueue_script( 'studio-marant-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
+	$styles = array(
+		'studio-marant-fonts'        => 'assets/css/studio-marant-fonts.css',
+		'studio-marant-slick'        => 'assets/css/slick.css',
+		'studio-marant-theme'        => 'assets/css/studio-marant-theme.css',
+		'studio-marant-utilities'    => 'assets/css/utilities.css',
+		'studio-marant-spacer'       => 'assets/css/spacer.css',
+		'studio-marant-form'         => 'assets/css/studio-marant-form.css',
+		'studio-marant-slick-custom' => 'assets/css/studio-marant-slick-custom.css',
+		'studio-marant-video'        => 'assets/css/video-behaviors.css',
+		'studio-marant-video-popup'  => 'assets/css/video-popup.css',
+	);
 
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
+	foreach ( $styles as $handle => $relative_path ) {
+		$file_path = $theme_dir . '/' . $relative_path;
+
+		if ( file_exists( $file_path ) ) {
+			wp_enqueue_style( $handle, $theme_uri . '/' . $relative_path, array(), filemtime( $file_path ) );
+		}
 	}
+
+	$scripts = array(
+		'studio-marant-slick'      => array(
+			'path' => 'assets/js/slick.js',
+			'deps' => array( 'jquery' ),
+		),
+		'studio-marant-vimeo'      => array(
+			'path' => 'assets/js/jquery.mb.vimeo_player.min.js',
+			'deps' => array( 'jquery' ),
+		),
+		'studio-marant-hamburger'  => array(
+			'path' => 'assets/js/hamburger-menu.js',
+			'deps' => array( 'jquery' ),
+		),
+		'studio-marant-carousels'  => array(
+			'path' => 'assets/js/studio-marant-carousels.js',
+			'deps' => array( 'jquery', 'studio-marant-slick' ),
+		),
+		'studio-marant-video'      => array(
+			'path' => 'assets/js/video-behaviors.js',
+			'deps' => array(),
+		),
+		'studio-marant-video-popup' => array(
+			'path' => 'assets/js/video-popup.js',
+			'deps' => array(),
+		),
+		'studio-marant-scripts'    => array(
+			'path' => 'assets/js/scripts.js',
+			'deps' => array( 'jquery', 'studio-marant-slick' ),
+		),
+	);
+
+	foreach ( $scripts as $handle => $asset ) {
+		$file_path = $theme_dir . '/' . $asset['path'];
+
+		if ( file_exists( $file_path ) ) {
+			wp_enqueue_script( $handle, $theme_uri . '/' . $asset['path'], $asset['deps'], filemtime( $file_path ), true );
+		}
+	}
+
 }
 add_action( 'wp_enqueue_scripts', 'studio_marant_scripts' );
 
 /**
- * Implement the Custom Header feature.
+ * Load theme helper files.
+ *
+ * Keep theme-only utilities here.
+ *
+ * @return void
  */
-require get_template_directory() . '/inc/custom-header.php';
+function studio_marant_load_theme_files() {
+	$theme_files = array(
+		get_template_directory() . '/inc/image-sizes.php',
+	);
 
-/**
- * Custom template tags for this theme.
- */
-require get_template_directory() . '/inc/template-tags.php';
+	foreach ( $theme_files as $theme_file ) {
+		if ( file_exists( $theme_file ) ) {
+			require_once $theme_file;
+		}
+	}
 
-/**
- * Functions which enhance the theme by hooking into WordPress.
- */
-require get_template_directory() . '/inc/template-functions.php';
+	$helper_files = glob( get_template_directory() . '/inc/helper-functions/*.php' );
 
-/**
- * Customizer additions.
- */
-require get_template_directory() . '/inc/customizer.php';
+	if ( empty( $helper_files ) ) {
+		return;
+	}
 
-/**
- * Load Jetpack compatibility file.
- */
-if ( defined( 'JETPACK__VERSION' ) ) {
-	require get_template_directory() . '/inc/jetpack.php';
+	sort( $helper_files );
+
+	foreach ( $helper_files as $helper_file ) {
+		if ( ! is_string( $helper_file ) ) {
+			continue;
+		}
+
+		require_once $helper_file;
+	}
 }
 
+studio_marant_load_theme_files();
+
+/**
+ * Disable the block editor across the site.
+ *
+ * The current content workflow is based on classic editing plus ACF-driven
+ * flexible content.
+ *
+ * @param bool   $use_block_editor Whether to use the block editor.
+ * @param string $post_type        Current post type.
+ * @return bool
+ */
+function studio_marant_disable_gutenberg( $use_block_editor, $post_type ) {
+	unset( $use_block_editor, $post_type );
+
+	return false;
+}
+add_filter( 'use_block_editor_for_post_type', 'studio_marant_disable_gutenberg', 10, 2 );
+
+/**
+ * Disable the block widget editor and restore classic widgets.
+ *
+ * @return void
+ */
+function studio_marant_disable_block_widgets() {
+	remove_theme_support( 'widgets-block-editor' );
+}
+add_action( 'after_setup_theme', 'studio_marant_disable_block_widgets' );
+
+/**
+ * Return frontend block-style handles that should be removed.
+ *
+ * @return string[]
+ */
+function studio_marant_get_blocked_style_handles() {
+	return array(
+		'wp-block-library',
+		'wp-block-library-theme',
+		'global-styles',
+		'classic-theme-styles',
+	);
+}
+
+/**
+ * Remove block-library styles from the frontend.
+ *
+ * @return void
+ */
+function studio_marant_disable_block_library_css() {
+	foreach ( studio_marant_get_blocked_style_handles() as $handle ) {
+		wp_dequeue_style( $handle );
+		wp_deregister_style( $handle );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'studio_marant_disable_block_library_css', 100 );
+add_action( 'wp_print_styles', 'studio_marant_disable_block_library_css', 100 );
+
+/**
+ * Remove block-library styles in the admin where they are not needed.
+ *
+ * @return void
+ */
+function studio_marant_disable_block_library_css_admin() {
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'wp-block-library-theme' );
+}
+add_action( 'admin_enqueue_scripts', 'studio_marant_disable_block_library_css_admin', 100 );

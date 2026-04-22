@@ -1,0 +1,223 @@
+{
+    "key": "group_landing_page",
+    "title": "Landing Page",
+    "fields": [
+        {
+            "key": "field_landing_featured_projects",
+            "label": "Featured Projects",
+            "name": "landing_featured_projects",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Select the projects shown in the landing page and homepage project image strip. The selected order is used on the frontend.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "project"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "filters": [
+                "search",
+                "taxonomy"
+            ],
+            "return_format": "object",
+            "min": "",
+            "max": "",
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_landing_overlay_video",
+            "label": "Logo Video",
+            "name": "landing_overlay_video",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Overlay video that contains the logo animation.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_landing_overlay_video_source",
+                    "label": "Video Source",
+                    "name": "video_source",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "self_host": "Self-Hosted (WordPress Media)",
+                        "youtube": "YouTube",
+                        "vimeo": "Vimeo",
+                        "cdn": "CDN\/External URL"
+                    },
+                    "default_value": "self_host",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0
+                },
+                {
+                    "key": "field_landing_overlay_video_self_host_file",
+                    "label": "Video File",
+                    "name": "video_self_host_file",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "Upload MP4 or WebM video file.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_landing_overlay_video_source",
+                                "operator": "==",
+                                "value": "self_host"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "min_size": "",
+                    "max_size": "",
+                    "mime_types": "mp4,webm"
+                },
+                {
+                    "key": "field_landing_overlay_video_youtube_url",
+                    "label": "YouTube URL",
+                    "name": "video_youtube_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "Enter YouTube video URL.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_landing_overlay_video_source",
+                                "operator": "==",
+                                "value": "youtube"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "https:\/\/www.youtube.com\/watch?v=..."
+                },
+                {
+                    "key": "field_landing_overlay_video_vimeo_url",
+                    "label": "Vimeo MP4 URL",
+                    "name": "video_vimeo_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "Enter Vimeo MP4 direct URL.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_landing_overlay_video_source",
+                                "operator": "==",
+                                "value": "vimeo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "https:\/\/player.vimeo.com\/..."
+                },
+                {
+                    "key": "field_landing_overlay_video_cdn_url",
+                    "label": "CDN Video URL",
+                    "name": "video_cdn_url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "Enter CDN or external video URL.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_landing_overlay_video_source",
+                                "operator": "==",
+                                "value": "cdn"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "https:\/\/cdn.example.com\/video.mp4"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "revisions",
+        "author",
+        "format",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Dedicated fields for the full-screen Studio Marant landing page.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1776686400
+}

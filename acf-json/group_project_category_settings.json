@@ -1,0 +1,69 @@
+{
+    "key": "group_project_category_settings",
+    "title": "Project Category Settings",
+    "fields": [
+        {
+            "key": "field_project_category_color",
+            "label": "Project Color",
+            "name": "project_category_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Hex color used for this project category.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_project_category_icon",
+            "label": "Project Icon",
+            "name": "project_category_icon",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Icon shown when hovering this project category in the header category menu.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "svg,png,jpg,jpeg,webp",
+            "preview_size": "thumbnail"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "project_category"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Extra settings for Studio Marant project categories.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1776758400
+}
